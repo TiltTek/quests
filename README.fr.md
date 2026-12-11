@@ -1,7 +1,8 @@
-<!-- phil-dev source-sha256=a343a62c544978599c70f2086ed1c0c1b99222ee3854c581a1f261522a801c78 -->
+<!-- phil-dev source-sha256=91cf42b20a078eaef6b5d01ebf946ea1d20862af5bbe30b28cb9271340d99830 -->
 # tilttek/quests
 
-**Des quêtes et des défis par étapes, lus dans ce que font les membres : pour un membre, une équipe, toute la communauté, ou deux membres qui s'affrontent.**
+**Des quêtes et des défis par étapes, lus dans ce que font les membres : pour un membre, une équipe, toute la
+communauté, ou deux membres qui s'affrontent.**
 
 tilttek/quests transforme l'activité des membres, enregistrée par `tilttek/activity`, en quêtes accomplies. Une quête
 est une liste d'étapes (*jouer trois parties*, *lire 300 pages d'un livre de règles*, *publier une première fiche*)
@@ -37,6 +38,8 @@ départage les duels. `Quests` accepte, abandonne et lit où en est chaque quêt
 |---|---|
 | `Scope`, `Step`, `StepMeasure`, `Reward`, `Quest`, `QuestKind`, `Admission` : étapes comptées ou totalisées, ordonnées ou libres, récompenses déclarées, genres et admission | Implémenté et testé |
 | `Schedule`, `Permanent`, `Dated`, `Occurrence`, `ScheduleReader`, `Window` : quêtes ouvertes en tout temps, entre deux dates, ou à des dates que calcule un lecteur propre à l'application | Implémenté et testé |
+| `Daily`, `Rollover` : quêtes de retour chaque jour du club, à son heure de bascule dans son fuseau | Implémenté et testé |
+| `DailyDraw`, `DrawnQuests` : quêtes du jour tirées d'un groupe pour chaque membre, les mêmes toute la journée | Implémenté et testé |
 | `QuestReader`, `Catalog`, `InMemoryCatalog`, `WritableCatalog`, `Chains` : quêtes à partir de valeurs simples, leurs enchaînements vérifiés | Implémenté et testé |
 | `Contribution`, `Enrolment`, `Completion`, et leurs quatre magasins avec les implémentations en mémoire et les contrats que tout magasin respecte | Implémenté et testé |
 | `ProgressCalculator`, `QuestProgress`, `StepProgress`, `Finish`, `Evaluator` : la progression d'un sujet sur une occurrence | Implémenté et testé |

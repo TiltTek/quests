@@ -1,6 +1,7 @@
 # tilttek/quests
 
-**Quests and challenges with steps, read on what members do: for one member, a team, the whole community, or two members racing each other.**
+**Quests and challenges with steps, read on what members do: for one member, a team, the whole community, or two members
+racing each other.**
 
 tilttek/quests turns the members' activity, recorded by `tilttek/activity`, into quests accomplished. A quest is a
 list of steps — *play three games*, *read 300 pages of a rule book*, *publish a first sheet* — done in order or in any
@@ -34,6 +35,8 @@ holds the quests; `QuestProjection` reads the journal, writes `Contribution`s an
 |---|---|
 | `Scope`, `Step`, `StepMeasure`, `Reward`, `Quest`, `QuestKind`, `Admission`: steps counted or totalled, ordered or free, rewards declared, genres and admission | Implemented and tested |
 | `Schedule`, `Permanent`, `Dated`, `Occurrence`, `ScheduleReader`, `Window`: quests open always, between two dates, or at dates a reader of its own computes | Implemented and tested |
+| `Daily`, `Rollover`: quests back each day of the club, from its rollover in its timezone | Implemented and tested |
+| `DailyDraw`, `DrawnQuests`: quests of the day drawn for each member from a pool, the same all day long | Implemented and tested |
 | `QuestReader`, `Catalog`, `InMemoryCatalog`, `WritableCatalog`, `Chains`: quests from plain values, their chains checked | Implemented and tested |
 | `Contribution`, `Enrolment`, `Completion`, and their four stores with the in-memory implementations and the contracts any store passes | Implemented and tested |
 | `ProgressCalculator`, `QuestProgress`, `StepProgress`, `Finish`, `Evaluator`: a subject's progress over an occurrence | Implemented and tested |
