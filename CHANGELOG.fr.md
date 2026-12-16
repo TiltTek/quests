@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8a7e13d501272e73ca05a722bef5c58001c5677c63c2fa91955a15ac88f29710 -->
+<!-- phil-dev source-sha256=1267b5123e4a534495163b1b545d333ebabdbf8da6a76520b4eb263e8d7f41ad -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,27 @@
 Tous les changements notables de `tilttek/quests` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-16
+
+### Ajouté
+
+- La conduite d'un rassemblement se transmet (Q117 de la ronde 118) : `Quests::handOver()` la donne, avant le
+  démarrage, à un invité de l'équipe qui a accepté, l'ancien meneur restant de la partie ; `Invitation::withLead()`.
+
+### Modifié
+
+- Effacer le meneur d'un rassemblement ne le laisse plus sans personne pour le démarrer plus tôt : la conduite passe à
+  l'invité qui a accepté le premier, à égalité par référence, ou, si aucun n'a accepté, au prochain invité qui accepte
+  (`Quests::respond()`).
+
+### Sécurité
+
+- Une quête d'équipe qui démarre ensemble vérifie de nouveau l'appartenance à l'équipe là où une invitation sert (audit
+  T-3) : un invité qui a quitté l'équipe est refusé quand il accepte (`QuestRefused`) et peut toujours refuser, un
+  meneur qui l'a quittée ne démarre plus la quête ni n'en passe la conduite (`Quests::handOver()`), et le démarrage
+  n'inscrit que les membres qui ont accepté et font toujours partie de l'équipe. Les invitations restent telles quelles,
+  et les inscriptions déjà faites demeurent.
 
 ## 0.4.0-alpha - 2026-12-15
 

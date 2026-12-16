@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=43beaae3aff22c40bd0e4e83555b96259c260ca26b61555ee38cede6a3b5517b -->
+<!-- phil-dev source-sha256=f5a5872a92a2f769c62a8e5d24ac83a7ebfe172fbe61f9b6df426aa1867466d9 -->
 # Suivre une quête
 
 ## Admission
@@ -53,13 +53,30 @@ l'équipe, quand un autre membre la mène, quand elle a démarré, et pour un in
 suit déjà ; rien n'est alors gardé. Le démarrage de l'équipe est sa première acceptation : une quête qui revient le
 garde d'une occurrence à l'autre.
 
+Avant le démarrage, le meneur passe la conduite à un invité de l'équipe qui a accepté :
+
+```php
+$quests->handOver($leader, 'raid', $ada); // Ada invite et peut la démarrer ; l'ancien meneur reste de la partie
+```
+
+C'est refusé pour une quête qui ne démarre pas ensemble, fermée ou déjà démarrée, quand le membre ne la mène pas, et
+quand l'autre membre n'a pas accepté une invitation de la même équipe ou n'en fait plus partie. Un meneur effacé ne
+bloque pas non plus le rassemblement : la conduite passe à l'invité qui a accepté le premier, ou au prochain qui
+accepte ([Effacement](erasure.md)).
+
+Une invitation survit à l'appartenance sous laquelle elle a été faite ; l'appartenance est donc vérifiée de nouveau à
+son usage : un invité qui a quitté l'équipe ne peut plus accepter — refuser reste possible —, un meneur qui l'a quittée
+ne démarre plus la quête ni n'en passe la conduite, et au démarrage seuls les membres qui ont accepté et font toujours
+partie de l'équipe la suivent. Les invitations restent telles quelles, et les inscriptions déjà faites demeurent.
+
 ### Appartenance à l'équipe
 
-Avant qu'un membre rejoigne une quête d'équipe sous une équipe — et chaque fois qu'il l'accepte de nouveau —, `Quests`
-demande au `TeamMembership` qu'on lui a donné si le membre fait partie de cette équipe, et refuse la quête avec
-`QuestRefused` quand ce n'est pas le cas. L'application l'implémente sur ses propres dossiers d'équipes, côté serveur :
-l'équipe qu'une requête nomme n'est jamais prise pour une preuve. Sans lui, `Quests` emploie `NoTeamMembership`, sous
-lequel aucun membre ne fait partie d'aucune équipe, si bien qu'une quête d'équipe n'est jamais rejointe par défaut.
+Avant qu'un membre rejoigne une quête d'équipe sous une équipe — chaque fois qu'il l'accepte de nouveau, répond oui à
+une invitation ou la démarre comme meneur, et pour chaque invité au démarrage —, `Quests` demande au `TeamMembership`
+qu'on lui a donné si le membre fait partie de cette équipe, et refuse la quête avec `QuestRefused` quand ce n'est pas le
+cas. L'application l'implémente sur ses propres dossiers d'équipes, côté serveur : l'équipe qu'une requête nomme n'est
+jamais prise pour une preuve. Sans lui, `Quests` emploie `NoTeamMembership`, sous lequel aucun membre ne fait partie
+d'aucune équipe, si bien qu'une quête d'équipe n'est jamais rejointe par défaut.
 
 ```php
 use Phil\Resource\ResourceReference;
